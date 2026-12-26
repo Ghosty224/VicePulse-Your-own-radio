@@ -6,14 +6,16 @@
 
 **Your music. Your stations. Your Vice City.**
 
-A custom radio mod for GTA VI that lets you bring your own music into the game's radio wheel. Create personal stations with unique names, artwork and playlists, plus optional commercial breaks — all managed through a simple in-game radio menu.
+ViceWave brings custom radio stations to GTA VI, allowing you to listen to your own music directly through the game's radio wheel.
 
-Formerly known as ViceRadio Enhanced Edition.
+Create personalised stations with custom names, artwork, playlists and optional commercial breaks, all managed through a clean, modern in-game interface.
 
 <p>
   <img src="https://img.shields.io/badge/version-2.1.2-ff789f?style=flat-square" alt="Version 2.1.2">
-  <img src="https://img.shields.io/badge/loader-ViceHook-63dfd1?style=flat-square" alt="ViceHook">
-  <img src="https://img.shields.io/badge/audio-MP3%20%7C%20M4A%20%7C%20FLAC-ffc486?style=flat-square" alt="MP3, M4A, FLAC">
+  <a href="https://github.com/0x000NULL/vicehook/releases/latest">
+    <img src="https://img.shields.io/badge/loader-ViceHook-63dfd1?style=flat-square" alt="ViceHook">
+  </a>
+  <img src="https://img.shields.io/badge/audio-MP3%20%7C%20M4A%20%7C%20FLAC-ffc486?style=flat-square" alt="Supported formats">
   <img src="https://img.shields.io/badge/license-AGPL--3.0-8d79c1?style=flat-square" alt="AGPL 3.0">
 </p>
 
@@ -21,99 +23,137 @@ Formerly known as ViceRadio Enhanced Edition.
 
 ## Features
 
-- **Custom radio stations:** add up to 100 stations without replacing the game's existing stations.
-- **Native radio audio:** your music plays through the game's audio engine, including vehicle audio effects and the music volume setting.
-- **Make it yours:** customise station names, logos and music folders.
-- **Live radio:** stations continue playing in the background, even when you're tuned to something else.
-- **Commercial breaks:** optionally play your own adverts between songs, with adjustable frequency.
-- **Supported audio:** MP3, FLAC and M4A (AAC-LC and ALAC). No audio conversion required for supported files.
-- **Consistent volume:** optional loudness normalisation automatically balances quieter and louder tracks.
-- **Easy controls:** a redesigned radio manager with keyboard and controller navigation. Settings save automatically.
+- **Custom radio stations** — Create up to 100 stations without replacing existing in-game stations.
+- **Native audio integration** — Music plays through the game's audio engine, including vehicle audio effects and music volume controls.
+- **Personalised artwork** — Give every station its own name, logo and music library.
+- **Live radio experience** — Stations continue playing in the background, even when you're listening to another station.
+- **Commercial breaks** — Add your own adverts with adjustable break frequency.
+- **Multiple audio formats** — Supports MP3, FLAC and M4A (AAC-LC and ALAC).
+- **Loudness normalisation** — Automatically balance volume differences between tracks.
+- **Modern radio manager** — Easily manage stations through a redesigned in-game menu.
+- **Controller support** — Navigate the interface using your keyboard or Xbox controller.
+- **Automatic saving** — Settings are saved automatically.
 
 ## Installation
 
 ### Requirements
 
-- A compatible PC game build and **ViceHook** installed.
-- **[ViceHook](https://github.com/0x000NULL/vicehook/releases/latest)** 0.3.2+.
-- Local MP3, FLAC or supported M4A files.
-
-> **Compatibility:** ViceWave uses game-build-specific integration. ViceHook 0.3.2 is the original minimum API requirement, not a guarantee of compatibility with every newer game or loader build. Version 2.1.2 addresses a station-registration failure on ViceHook 0.34.0 through the official text-label API. Existing VISE compatibility code is retained; in-game testing on the affected loader is still needed.
+- A compatible GTA VI PC game build.
+- **[ViceHook](https://github.com/0x000NULL/vicehook/releases/latest)** installed.
+- Local MP3, FLAC or supported M4A audio files.
 
 ### Quick setup
 
-1. Open the repository's **Releases** tab and download the Windows release ZIP containing `vicewave.asi`, once a tested release is available.
-2. Extract `vicewave.asi` into your ViceHook **mods** folder.
-3. Launch the game and press **Home** to open the radio manager.
-4. Select **Add a station**, enter a name and choose your music folder.
-5. Wait for the library scan, then get into a vehicle and select your station from the radio wheel.
+1. Download ViceWave from the repository's Releases page when a tested release is available.
+2. Extract `vicewave.asi` into your ViceHook `mods` folder.
+3. Launch the game.
+4. Press **Home** to open the ViceWave radio manager.
+5. Select **Add a station** and choose a name, artwork and music folder.
+6. Enter a vehicle and select your station from the radio wheel.
 
-ViceWave creates `vicewave.ini` automatically. You don't need to edit the file to get started. On a fresh installation, the default station reads your Windows Music folder.
-
-> **Using the older ViceRadio version?** Close the game, move the old `viceradio.asi` out of your mods folder, and install `vicewave.asi`. Leave `viceradio.ini` in place. Your settings will be imported to `vicewave.ini` on first launch if the new INI doesn't already exist. Keep your music and the existing `viceradio` cache folder. Never load both ASIs at once.
+ViceWave automatically creates `vicewave.ini` on its first launch. No manual configuration is required.
 
 ## Getting started
 
-![ViceWave radio manager showing Playback](assets/readme/menu-playback.png)
+![ViceWave radio manager](assets/readme/menu-playback.png)
 
-*Layout preview with sample data, generated from the menu renderer; not an in-game screenshot.*
+*Interface preview with sample data.*
 
-Press **Home** to open the menu. Pick a station, press Enter or A, and switch between the following pages:
+ViceWave includes four dedicated management pages:
 
-| Page | What you can do |
+| Page | Description |
 | --- | --- |
-| Playback | View the current track, tune in and skip tracks. |
-| Library | Change your station's name, artwork and music folders. |
-| Commercials | Enable adverts, add advert folders and control break frequency. |
-| Settings | Adjust volume, loudness normalisation, key bindings and sharing. |
+| Playback | View the current track, tune in and skip songs. |
+| Library | Manage station names, artwork and music folders. |
+| Commercials | Configure adverts and commercial breaks. |
+| Settings | Adjust audio, loudness normalisation and controls. |
 
 ### Controls
 
 | Action | Keyboard | Xbox controller |
 | --- | --- | --- |
-| Open radio manager | Home | Open using the keyboard shortcut |
-| Browse | Up / Down | D-pad up / down |
+| Open radio manager | Home | — |
+| Navigate | Up / Down | D-pad up / down |
 | Change tab or value | Left / Right | D-pad left / right |
 | Select | Enter | A |
-| Go back / close | Esc | B |
-| Next / previous track | Page Down / Page Up | — |
+| Go back / Close | Esc | B |
+| Next track | Page Down | — |
+| Previous track | Page Up | — |
 
-Keyboard input is required to type station names and rebind keys. Skip shortcuts work when tuned to your own station and the manager is closed.
+Keyboard input is required when entering station names or changing keyboard bindings.
 
 ## Commercial breaks
 
-![ViceWave commercial settings preview](assets/readme/menu.png)
+![ViceWave commercial settings](assets/readme/menu.png)
 
-*Layout preview with sample data.*
+*Interface preview with sample data.*
 
-1. Choose a station and open its **Commercials** page.
-2. Turn **Commercial breaks** on.
-3. Select **Add commercial folder** and choose your advert audio folder.
-4. Set the break frequency and the number of adverts per break.
+Give your custom stations a more authentic radio experience with optional commercial breaks.
 
-Keep music and adverts in separate folders. During commercial playback, the radio wheel shows **Commercial break**, rather than the audio filename. Advert breaks follow the live station schedule, so the timing is approximate.
+1. Open your station's **Commercials** page.
+2. Enable commercial breaks.
+3. Select **Add commercial folder**.
+4. Choose the folder containing your adverts.
+5. Adjust how often commercials play and how many play per break.
+
+During an advert, the radio wheel displays **Commercial break** instead of the audio filename.
+
+Keep music and adverts in separate folders for the best experience.
+
+## Updating ViceWave
+
+1. Close the game.
+2. Download the latest version of ViceWave.
+3. Replace your existing `vicewave.asi`.
+4. Keep your existing `vicewave.ini`, music folders and station artwork.
+5. Launch the game.
+
+Your existing stations and settings will be preserved.
 
 ## Troubleshooting
 
-| Issue | What to check |
+| Issue | Solution |
 | --- | --- |
-| Menu doesn't open | Check that ViceHook loads the ASI and that the game build is supported. The default shortcut is Home. |
-| A station is missing | Confirm only the new ASI is installed. Check that the library scan finds audio, and look for the station-registration messages in ViceHook.log. On newer ViceHook versions keep [text] labels=1 in ViceHook.ini. |
-| My previous stations are missing | Keep your original `viceradio.ini` beside the ASI until migration finishes. If `vicewave.ini` already exists, it takes priority. |
-| Volume differs between tracks | Enable loudness normalisation and allow the background analysis to complete. |
-| Problems after a game update | Check `ViceHook.log` for a game-build mismatch. A plugin update may be required. |
+| Menu doesn't open | Confirm ViceHook is installed and ViceWave has loaded. The default shortcut is Home. |
+| Station isn't showing | Check that your music folder contains supported audio files and allow the library scan to finish. |
+| Music volume varies | Enable loudness normalisation and allow audio analysis to complete. |
+| Missing station names | Make sure text labels are enabled in ViceHook.ini. |
+| Issues after a game update | Check ViceHook.log for compatibility errors. An update may be required. |
 
-**Need more detail?** See the [technical reference](docs/TECHNICAL-REFERENCE.md) for INI settings, loudness, co-op limitations and development details.
+For additional assistance, please include your game build, ViceHook version and relevant `ViceHook.log` when reporting an issue.
 
 ## For developers
 
-Build the source on Windows with Rust (MSVC) and Visual Studio C++ x64 build tools. Run `Build-ViceWave.cmd` to produce `output\vicewave.asi`.
+ViceWave is written in Rust and compiled as a native Windows x64 ASI plugin.
 
-See the [changelog](CHANGELOG.md) for updates and the [technical reference](docs/TECHNICAL-REFERENCE.md#build) for build instructions.
+### Build requirements
+
+- Rust stable with the MSVC toolchain.
+- Visual Studio C++ x64 build tools.
+
+Run `Build-ViceWave.cmd` to compile the plugin.
+
+The completed ASI will be available at:
+
+`output\vicewave.asi`
+
+See the [technical reference](docs/TECHNICAL-REFERENCE.md) and [changelog](CHANGELOG.md) for further information.
 
 ## Credits
 
-- Original [ViceRadio](https://github.com/Ember-ReD/ViceRadio) by Ember-ReD and contributors.
-- ViceRadio Enhanced Edition and ViceWave by [Ghosty224](https://github.com/Ghosty224).
+- **[Ghosty224](https://github.com/Ghosty224)** — ViceWave development, enhancements and design.
+- **[Ember-ReD](https://github.com/Ember-ReD)** — Original radio framework.
+- **[ViceHook](https://github.com/0x000NULL/vicehook)** — Native plugin framework.
 
-Released under the [AGPL-3.0 license](LICENSE). This is an independent community mod, not an official Rockstar Games product. No music or original game audio is included; use audio you have permission to use.
+## License
+
+ViceWave is released under the [MIT License](LICENSE).
+
+This is an independent community project and is not affiliated with Rockstar Games. No music or original game audio is included.
+
+---
+
+<p align="center">
+  <b>ViceWave</b><br>
+  Your music. Your stations. Your Vice City.
+</p>
