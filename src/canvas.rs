@@ -38,7 +38,7 @@ impl Canvas {
     #[cfg(test)]
     pub fn preview_html(&self) -> String {
         let nodes = self.capture.as_ref().unwrap().borrow().join("\n");
-        format!(r#"<!doctype html><html><head><meta charset="utf-8"><title>ViceWave menu preview</title><style>
+        format!(r#"<!doctype html><html><head><meta charset="utf-8"><title>VicePulse menu preview</title><style>
         *{{box-sizing:border-box}}body{{margin:0;background:#11101e;font-family:Arial,sans-serif}}.scene{{position:relative;width:{}px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 82% 88%,#a13664 0%,transparent 50%),radial-gradient(ellipse at 6% 48%,#38416e 0%,transparent 45%),#160d28}}
         .scene div,.scene img{{position:absolute;white-space:nowrap}}.scene img{{object-fit:cover}}</style></head><body><main class="scene">{nodes}</main></body></html>"#, self.width)
     }

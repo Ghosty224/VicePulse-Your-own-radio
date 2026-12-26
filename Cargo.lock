@@ -435,8 +435,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "vicewave"
-version = "2.1.2"
+name = "vicepulse"
+version = "2.2.0"
 dependencies = [
  "ebur128",
  "flate2",

@@ -56,7 +56,7 @@ impl Picker {
 
     pub fn line(&self, at: usize) -> (String, String) {
         match &self.lines[at] {
-            Line::Use if self.kind == Kind::Image => ("Use the ViceWave logo".into(), String::new()),
+            Line::Use if self.kind == Kind::Image => ("Use the VicePulse logo".into(), String::new()),
             Line::Use => ("Use this folder".into(), self.count()),
             Line::Folder(path) => (name(path), "Folder".into()),
             Line::Image(path) => (name(path), String::new()),

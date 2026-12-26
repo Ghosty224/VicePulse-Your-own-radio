@@ -131,7 +131,7 @@ pub fn text_label_set(hash: u32, text: &str) -> Option<bool> {
 }
 
 pub fn log(text: &str) {
-    let (Some(api), Some(text)) = (api(), c_text(&format!("vicewave: {text}"))) else {
+    let (Some(api), Some(text)) = (api(), c_text(&format!("vicepulse: {text}"))) else {
         return;
     };
     unsafe { (api.log_line)(text.as_ptr()) };

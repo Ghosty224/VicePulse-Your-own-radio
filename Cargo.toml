@@ -1,12 +1,12 @@
 [package]
-name = "vicewave"
-version = "2.1.2"
+name = "vicepulse"
+version = "2.2.0"
 edition = "2024"
 license = "AGPL-3.0-only"
 publish = false
 
 [lib]
-name = "vicewave"
+name = "vicepulse"
 crate-type = ["cdylib"]
 
 [dependencies]

@@ -101,7 +101,7 @@ extern "C" fn run() {
     let mut menu = Menu::default();
     let mut shown = Shown::default();
     let mut last_shown: Option<Instant> = None;
-    vicehook::log("ViceWave v2.1.2 (formerly ViceRadio): native stations, ViceHook label compatibility, redesigned manager, commercial labels");
+    vicehook::log("VicePulse v2.2.0: native stations, ViceHook label compatibility, redesigned manager, commercial labels");
     while !SHUTDOWN.load(Ordering::SeqCst) {
         vicehook::wait(0);
         keyboard.update();

@@ -24,7 +24,8 @@ struct Memory {
 }
 
 pub const MAX: usize = 100;
-const CONFIG: &str = "vicewave.ini";
+const CONFIG: &str = "vicepulse.ini";
+const WAVE_CONFIG: &str = "vicewave.ini";
 const LEGACY_CONFIG: &str = "viceradio.ini";
 const SONGS: &str = "songs.tsv";
 const MEMORY: &str = "memory.tsv";
@@ -117,6 +118,7 @@ fn write_config(change: impl FnOnce(&mut File)) -> bool {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum ConfigOrigin {
     Current,
+    Wave,
     Legacy,
     Missing,
 }
@@ -124,17 +126,14 @@ enum ConfigOrigin {
 // Only use the old name if the new file genuinely does not exist.
 // An unreadable or intentionally empty new file must never silently load the old settings.
 fn config_text(dir: &Path) -> std::io::Result<(String, ConfigOrigin)> {
-    match std::fs::read_to_string(dir.join(CONFIG)) {
-        Ok(text) => Ok((text, ConfigOrigin::Current)),
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-            match std::fs::read_to_string(dir.join(LEGACY_CONFIG)) {
-                Ok(text) => Ok((text, ConfigOrigin::Legacy)),
-                Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok((String::new(), ConfigOrigin::Missing)),
-                Err(error) => Err(error),
-            }
+    for (name, origin) in [(CONFIG, ConfigOrigin::Current), (WAVE_CONFIG, ConfigOrigin::Wave), (LEGACY_CONFIG, ConfigOrigin::Legacy)] {
+        match std::fs::read_to_string(dir.join(name)) {
+            Ok(text) => return Ok((text, origin)),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(error) => return Err(error),
         }
-        Err(error) => Err(error),
     }
+    Ok((String::new(), ConfigOrigin::Missing))
 }
 
 fn edit_config_at(dir: &Path, change: impl FnOnce(&mut File)) -> std::io::Result<ConfigOrigin> {
@@ -148,7 +147,7 @@ fn edit_config_at(dir: &Path, change: impl FnOnce(&mut File)) -> std::io::Result
     // every default. Keep the legacy file untouched for rollback.
     if after != before || origin != ConfigOrigin::Current {
         let path = dir.join(CONFIG);
-        let part = dir.join("vicewave.ini.part");
+        let part = dir.join("vicepulse.ini.part");
         std::fs::write(&part, after)?;
         std::fs::rename(part, path)?;
     }
@@ -159,11 +158,12 @@ fn save_config(change: impl FnOnce(&mut File), notify: bool) -> bool {
     let _guard = CONFIG_WRITE.lock().unwrap_or_else(|e| e.into_inner());
     let dir = folder::plugin();
     match edit_config_at(&dir, change) {
-        Ok(ConfigOrigin::Legacy) => vicehook::log("Migrated viceradio.ini to vicewave.ini; original kept as backup"),
+        Ok(ConfigOrigin::Wave) => vicehook::log("Migrated vicewave.ini to vicepulse.ini; original kept as backup"),
+        Ok(ConfigOrigin::Legacy) => vicehook::log("Migrated viceradio.ini to vicepulse.ini; original kept as backup"),
         Ok(_) => {},
         Err(error) => {
             vicehook::log(&format!("cannot read or save {}: {error}", dir.join(CONFIG).display()));
-            if notify { vicehook::notify(&format!("ViceWave cannot read or save {CONFIG}")); }
+            if notify { vicehook::notify(&format!("VicePulse cannot read or save {CONFIG}")); }
             return false;
         }
     }
@@ -429,7 +429,7 @@ mod config_rename_tests {
         fn new() -> Self {
             static NEXT: AtomicU32 = AtomicU32::new(0);
             let now = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH).unwrap().as_nanos();
-            let path = std::env::temp_dir().join(format!("vicewave-config-{}-{now}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+            let path = std::env::temp_dir().join(format!("vicepulse-config-{}-{now}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
             std::fs::create_dir(&path).unwrap();
             Self(path)
         }
@@ -458,9 +458,32 @@ mod config_rename_tests {
     }
 
     #[test]
+    fn wave_migrates_first_and_keeps_both_old_files() {
+        let fixture = Fixture::new();
+        let wave = fixture.0.join(WAVE_CONFIG);
+        let radio = fixture.0.join(LEGACY_CONFIG);
+        std::fs::write(&wave, OLD).unwrap();
+        std::fs::write(&radio, "volume = -12\n").unwrap();
+        assert_eq!(edit_config_at(&fixture.0, |_| {}).unwrap(), ConfigOrigin::Wave);
+        assert_eq!(File::new(&config_text(&fixture.0).unwrap().0).config(), File::new(OLD).config());
+        assert_eq!(std::fs::read_to_string(wave).unwrap(), OLD);
+        assert_eq!(std::fs::read_to_string(radio).unwrap(), "volume = -12\n");
+    }
+
+    #[test]
+    fn unreadable_wave_does_not_silently_fall_back() {
+        let fixture = Fixture::new();
+        std::fs::write(fixture.0.join(WAVE_CONFIG), [0xff, 0xfe]).unwrap();
+        std::fs::write(fixture.0.join(LEGACY_CONFIG), OLD).unwrap();
+        assert!(edit_config_at(&fixture.0, |_| {}).is_err());
+        assert!(!fixture.0.join(CONFIG).exists());
+    }
+
+    #[test]
     fn new_config_takes_priority_and_is_not_replaced_by_legacy() {
         let fixture = Fixture::new();
         std::fs::write(fixture.0.join(LEGACY_CONFIG), OLD).unwrap();
+        std::fs::write(fixture.0.join(WAVE_CONFIG), "volume = -6\n").unwrap();
         std::fs::write(fixture.0.join(CONFIG), "volume = -12\n").unwrap();
         assert_eq!(edit_config_at(&fixture.0, |_| {}).unwrap(), ConfigOrigin::Current);
         assert_eq!(File::new(&config_text(&fixture.0).unwrap().0).config().0.volume, -12.0);
@@ -469,11 +492,12 @@ mod config_rename_tests {
     }
 
     #[test]
-    fn fresh_install_creates_only_vicewave_ini() {
+    fn fresh_install_creates_only_vicepulse_ini() {
         let fixture = Fixture::new();
         assert_eq!(edit_config_at(&fixture.0, |file| file.add_folder(MY_RADIO, Path::new("Music"))).unwrap(), ConfigOrigin::Missing);
         assert!(fixture.0.join(CONFIG).is_file());
         assert!(!fixture.0.join(LEGACY_CONFIG).exists());
+        assert!(!fixture.0.join(WAVE_CONFIG).exists());
     }
 
     #[test]

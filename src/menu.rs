@@ -481,7 +481,7 @@ impl Menu {
         canvas.rect([left, TOP, panel, bottom - TOP], PANEL);
         canvas.rect([left, TOP, panel, HEAD], HEADER);
         canvas.rect([left + PAD, TOP + 21.0, 5.0, 42.0], ACCENT);
-        canvas.text("VICEWAVE", [left + PAD + 18.0, TOP + HEAD / 2.0 - 9.0], 35.0, TEXT, Align::Left);
+        canvas.text("VICEPULSE", [left + PAD + 18.0, TOP + HEAD / 2.0 - 9.0], 35.0, TEXT, Align::Left);
         canvas.text("Radio manager", [left + PAD + 20.0, TOP + HEAD / 2.0 + 22.0], SMALL, DIM, Align::Left);
         let n = self.view.items.len().saturating_sub(2);
         canvas.text(&format!("{n} {}", if n == 1 { "station" } else { "stations" }), [left + panel - PAD, TOP + HEAD / 2.0], NORMAL, AQUA, Align::Right);
@@ -652,7 +652,7 @@ fn rows(kind: &ItemKind, config: &Config, section: usize) -> Vec<Row> {
                 return Vec::new();
             };
             let songs = station.as_ref().map(|station| station.state().songs.clone()).unwrap_or_default();
-            let logo = entry.logo.as_ref().and_then(|logo| logo.file_name()).map_or("ViceWave default".into(), |name| name.to_string_lossy());
+            let logo = entry.logo.as_ref().and_then(|logo| logo.file_name()).map_or("VicePulse default".into(), |name| name.to_string_lossy());
             let mut rows = Vec::new();
             if section == 0 && !songs.is_empty() {
                 rows.extend([row(Action::TuneIn, "Tune in", ""), row(Action::Skip, "Skip current item", "")]);
@@ -867,8 +867,8 @@ mod tests {
         let canvas = Canvas::preview(1920.0);
         menu.draw(&canvas);
         let html = canvas.preview_html();
-        assert!(html.contains("VICEWAVE") && html.contains("Commercial break") && html.contains("Break frequency"));
-        if let Ok(dir) = std::env::var("VICEWAVE_PREVIEW_DIR") {
+        assert!(html.contains("VICEPULSE") && html.contains("Commercial break") && html.contains("Break frequency"));
+        if let Ok(dir) = std::env::var("VICEPULSE_PREVIEW_DIR") {
             let dir = PathBuf::from(dir);
             std::fs::create_dir_all(&dir).unwrap();
             std::fs::write(dir.join("icon.png"), include_bytes!("../assets/logo.png")).unwrap();
