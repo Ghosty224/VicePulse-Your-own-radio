@@ -35,6 +35,7 @@ Formerly known as ViceRadio Enhanced Edition.
 ### Requirements
 
 - A compatible PC game build and **ViceHook** installed.
+- **[ViceHook](https://github.com/0x000NULL/vicehook/releases/latest)** 0.3.2+.
 - Local MP3, FLAC or supported M4A files.
 
 > **Compatibility:** ViceWave uses game-build-specific integration. ViceHook 0.3.2 is the original minimum API requirement, not a guarantee of compatibility with every newer game or loader build. Version 2.1.2 addresses a station-registration failure on ViceHook 0.34.0 through the official text-label API. Existing VISE compatibility code is retained; in-game testing on the affected loader is still needed.
