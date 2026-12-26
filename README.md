@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/readme/banner.png" alt="ViceWave — Your own radio stations" width="100%">
+  <img src="assets/readme/banner.png" alt="VicePulse — Your own radio stations" width="100%">
 </p>
 
-# ViceWave
+# VicePulse
 
 **Your music. Your stations. Your Vice City.**
 
-ViceWave brings custom radio stations to GTA VI, allowing you to listen to your own music directly through the game's radio wheel.
+VicePulse brings custom radio stations to GTA VI, allowing you to listen to your own music directly through the game's radio wheel.
 
 Create personalised stations with custom names, artwork, playlists and optional commercial breaks, all managed through a clean, modern in-game interface.
 
@@ -44,22 +44,22 @@ Create personalised stations with custom names, artwork, playlists and optional 
 
 ### Quick setup
 
-1. Download ViceWave from the repository's Releases page when a tested release is available.
-2. Extract `vicewave.asi` into your ViceHook `mods` folder.
+1. Download VicePulse from the repository's Releases page when a tested release is available.
+2. Extract `VicePulse.asi` into your ViceHook `mods` folder.
 3. Launch the game.
-4. Press **Home** to open the ViceWave radio manager.
+4. Press **Home** to open the VicePulse radio manager.
 5. Select **Add a station** and choose a name, artwork and music folder.
 6. Enter a vehicle and select your station from the radio wheel.
 
-ViceWave automatically creates `vicewave.ini` on its first launch. No manual configuration is required.
+VicePulse automatically creates `VicePulse.ini` on its first launch. No manual configuration is required.
 
 ## Getting started
 
-![ViceWave radio manager](assets/readme/menu-playback.png)
+![VicePulse radio manager](assets/readme/menu-playback.png)
 
 *Interface preview with sample data.*
 
-ViceWave includes four dedicated management pages:
+VicePulse includes four dedicated management pages:
 
 | Page | Description |
 | --- | --- |
@@ -84,7 +84,7 @@ Keyboard input is required when entering station names or changing keyboard bind
 
 ## Commercial breaks
 
-![ViceWave commercial settings](assets/readme/menu.png)
+![VicePulse commercial settings](assets/readme/menu.png)
 
 *Interface preview with sample data.*
 
@@ -100,12 +100,12 @@ During an advert, the radio wheel displays **Commercial break** instead of the a
 
 Keep music and adverts in separate folders for the best experience.
 
-## Updating ViceWave
+## Updating VicePulse
 
 1. Close the game.
-2. Download the latest version of ViceWave.
-3. Replace your existing `vicewave.asi`.
-4. Keep your existing `vicewave.ini`, music folders and station artwork.
+2. Download the latest version of VicePulse.
+3. Replace your existing `VicePulse.asi`.
+4. Keep your existing `VicePulse.ini`, music folders and station artwork.
 5. Launch the game.
 
 Your existing stations and settings will be preserved.
@@ -114,7 +114,7 @@ Your existing stations and settings will be preserved.
 
 | Issue | Solution |
 | --- | --- |
-| Menu doesn't open | Confirm ViceHook is installed and ViceWave has loaded. The default shortcut is Home. |
+| Menu doesn't open | Confirm ViceHook is installed and VicePulse has loaded. The default shortcut is Home. |
 | Station isn't showing | Check that your music folder contains supported audio files and allow the library scan to finish. |
 | Music volume varies | Enable loudness normalisation and allow audio analysis to complete. |
 | Missing station names | Make sure text labels are enabled in ViceHook.ini. |
@@ -124,36 +124,36 @@ For additional assistance, please include your game build, ViceHook version and 
 
 ## For developers
 
-ViceWave is written in Rust and compiled as a native Windows x64 ASI plugin.
+VicePulse is written in Rust and compiled as a native Windows x64 ASI plugin.
 
 ### Build requirements
 
 - Rust stable with the MSVC toolchain.
 - Visual Studio C++ x64 build tools.
 
-Run `Build-ViceWave.cmd` to compile the plugin.
+Run `Build-VicePulse.cmd` to compile the plugin.
 
 The completed ASI will be available at:
 
-`output\vicewave.asi`
+`output\VicePulse.asi`
 
 See the [technical reference](docs/TECHNICAL-REFERENCE.md) and [changelog](CHANGELOG.md) for further information.
 
 ## Credits
 
-- **[Ghosty224](https://github.com/Ghosty224)** — ViceWave development, enhancements and design.
+- **[Ghosty224](https://github.com/Ghosty224)** — VicePulse development, enhancements and design.
 - **[Ember-ReD](https://github.com/Ember-ReD)** — Original radio framework.
 - **[ViceHook](https://github.com/0x000NULL/vicehook)** — Native plugin framework.
 
 ## License
 
-ViceWave is released under the [MIT License](LICENSE).
+VicePulse is released under the [MIT License](LICENSE).
 
 This is an independent community project and is not affiliated with Rockstar Games. No music or original game audio is included.
 
 ---
 
 <p align="center">
-  <b>ViceWave</b><br>
+  <b>VicePulse</b><br>
   Your music. Your stations. Your Vice City.
 </p>
