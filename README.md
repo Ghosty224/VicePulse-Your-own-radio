@@ -16,7 +16,7 @@ Create personalised stations with custom names, artwork, playlists and optional 
     <img src="https://img.shields.io/badge/loader-ViceHook-63dfd1?style=flat-square" alt="ViceHook">
   </a>
   <img src="https://img.shields.io/badge/audio-MP3%20%7C%20M4A%20%7C%20FLAC-ffc486?style=flat-square" alt="Supported formats">
-  <img src="https://img.shields.io/badge/license-AGPL--3.0-8d79c1?style=flat-square" alt="MIT">
+  <img src="https://img.shields.io/badge/license-MIT-8d79c1?style=flat-square" alt="MIT">
 </p>
 
 [Features](#features) · [Installation](#installation) · [Getting started](#getting-started) · [Commercial breaks](#commercial-breaks) · [Troubleshooting](#troubleshooting)
